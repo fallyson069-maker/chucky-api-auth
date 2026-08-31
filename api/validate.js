@@ -15,7 +15,7 @@ export default function handler(req, res) {
     return res.status(400).json({ success: false, message: 'Chave não informada' });
   }
 
-  // CONFIGURAÇÃO DAS CHAVES E SEUS TEMPOS (1d = 1 dia, 30d = 30 dias, perm = permanente)
+  // CONFIGURAÇÃO DAS CHAVES E SEUS TEMPOS (1d = 1 dia, 7d = 7 dias, 30d = 30 dias, perm = permanente)
   const keysDatabase = {
     // CHAVES ANTIGAS
     "CHUCKY-CLIENTE-1": "30d",
@@ -54,6 +54,38 @@ export default function handler(req, res) {
     "CHUCKY-CHEAT-30DIA-3Z7X1M9T": "30d",
     "CHUCKY-CHEAT-30DIA-V5P8N2K4": "30d",
     "CHUCKY-CHEAT-30DIA-L1W9Q7R3": "30d",
+
+    // CHAVES DE 7 DIAS (Contam 7 dias a partir do 1º clique)
+    "CHUCKY-CHEAT-7DIAS-9K2M7P4X": "7d",
+    "CHUCKY-CHEAT-7DIAS-L8N3V1R6": "7d",
+    "CHUCKY-CHEAT-7DIAS-5T9Q2W8J": "7d",
+    "CHUCKY-CHEAT-7DIAS-H7B4F9K1": "7d",
+    "CHUCKY-CHEAT-7DIAS-P3X8M2L0": "7d",
+    "CHUCKY-CHEAT-7DIAS-R6V1N4T9": "7d",
+    "CHUCKY-CHEAT-7DIAS-Z5J9W3Q8": "7d",
+    "CHUCKY-CHEAT-7DIAS-2M8K4P7X": "7d",
+    "CHUCKY-CHEAT-7DIAS-F9L3V8R1": "7d",
+    "CHUCKY-CHEAT-7DIAS-W7T2Q9J4": "7d",
+    "CHUCKY-CHEAT-7DIAS-8B4H9K3P": "7d",
+    "CHUCKY-CHEAT-7DIAS-X3P7M1L9": "7d",
+    "CHUCKY-CHEAT-7DIAS-1V6R9T4N": "7d",
+    "CHUCKY-CHEAT-7DIAS-9J5W2Q8Z": "7d",
+    "CHUCKY-CHEAT-7DIAS-4K8M3P7X": "7d",
+    "CHUCKY-CHEAT-7DIAS-3L9V1R8F": "7d",
+    "CHUCKY-CHEAT-7DIAS-2Q7W9J4T": "7d",
+    "CHUCKY-CHEAT-7DIAS-9H4B8K3P": "7d",
+    "CHUCKY-CHEAT-7DIAS-7M3X1L9P": "7d",
+    "CHUCKY-CHEAT-7DIAS-6R1V4T9N": "7d",
+    "CHUCKY-CHEAT-7DIAS-5W9J3Q8Z": "7d",
+    "CHUCKY-CHEAT-7DIAS-8M2K7P4X": "7d",
+    "CHUCKY-CHEAT-7DIAS-1V9L3R8F": "7d",
+    "CHUCKY-CHEAT-7DIAS-7Q2W8J4T": "7d",
+    "CHUCKY-CHEAT-7DIAS-4B9H3K8P": "7d",
+    "CHUCKY-CHEAT-7DIAS-3X8M1L9P": "7d",
+    "CHUCKY-CHEAT-7DIAS-9R6V4T1N": "7d",
+    "CHUCKY-CHEAT-7DIAS-2W5J8Q3Z": "7d",
+    "CHUCKY-CHEAT-7DIAS-8K4M7P2X": "7d",
+    "CHUCKY-CHEAT-7DIAS-1L9V8R3F": "7d",
 
     // CHAVES DE 1 DIA (Contam 24 Horas a partir do 1º clique)
     "CHUCKY-CHEAT-1DIA-9K2M7P4X": "1d",
@@ -95,7 +127,7 @@ export default function handler(req, res) {
     return res.status(200).json({ success: false, message: 'Chave inválida ou inexistente!' });
   }
 
-  const duracao = keysDatabase[keyFormatada]; // '1d', '30d' ou 'perm'
+  const duracao = keysDatabase[keyFormatada]; // '1d', '7d', '30d' ou 'perm'
   const agora = Date.now();
 
   // 2. Primeira vez que a chave é usada no app
